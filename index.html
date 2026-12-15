@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몫 — AI 기여 영수증</title>
+<meta name="description" content="AI와 나, 누가 얼마나 했나. 작업 단계마다 고르면 AI 활용 단계, 공모전·신춘문예용 공개문, 공유용 영수증을 30초에 만듭니다.">
+<meta property="og:title" content="몫 — AI 기여 영수증">
+<meta property="og:description" content="AI와 나, 누가 얼마나 했나. 30초에 AI 활용 공개문과 영수증을 만듭니다.">
+<meta property="og:image" content="https://jisangj03-dev.github.io/mok/cover.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4d3f'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23f6f1e7' font-family='sans-serif' font-weight='700'%3E%EB%AA%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#1c2321;--sub:#5b6360;--line:#d9d2c3;--paper:#f6f1e7;--card:#fffdf8;--green:#1d4d3f;--green-2:#2f7a62;--amber:#b5651d;--me:#1d4d3f;--both:#7a9a8c;--ai:#c9b79a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px}
+a{color:var(--green)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;flex-direction:column;gap:6px;padding:12px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand h1{font-size:56px;line-height:1;margin:0;letter-spacing:-.02em;color:var(--green)}
+.brand p{margin:0;font-size:20px;font-weight:600}
+.lede{margin:6px 0 0;color:var(--sub);max-width:46em}
+.fact{margin-top:14px;padding:12px 14px;border-left:3px solid var(--amber);background:var(--card);font-size:15px;max-width:46em}
+.fact small{color:var(--sub)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.brand h1{font-size:44px}}
+section h2{font-size:18px;margin:0 0 4px}
+section .hint{margin:0 0 14px;color:var(--sub);font-size:14px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:14px;font-weight:600}
+.field input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.field input:focus-visible,.seg input:focus-visible+span,button:focus-visible{outline:2px solid var(--green-2);outline-offset:2px}
+.steps{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+fieldset{border:0;margin:0;padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+legend{float:left;padding:0;font-weight:600;font-size:15px}
+fieldset .what{grid-column:1;font-size:13px;color:var(--sub);margin:0}
+.lg{grid-column:1}
+.seg{grid-column:2;grid-row:1 / span 2;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:7px 12px;font-size:14px;min-width:44px;text-align:center;transition:background .15s ease,color .15s ease}
+.seg label+label span{border-left:1px solid var(--line)}
+.seg input:checked+span{background:var(--green);color:#fff}
+.seg input[value=both]:checked+span{background:var(--green-2)}
+.seg input[value=ai]:checked+span{background:var(--amber)}
+.seg input[value=na]:checked+span{background:#8b908d}
+@media (max-width:420px){fieldset{grid-template-columns:1fr}.seg{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}.seg span{padding:7px 10px}}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--green);background:var(--card);color:var(--green);padding:8px 14px;font-size:14px;font-weight:600}
+button.primary{background:var(--green);color:#fff}
+button:active{transform:translateY(1px)}
+.sticky{position:sticky;top:16px}
+@media (max-width:860px){.sticky{position:static}}
+.receipt{background:#fff;border:1px solid var(--line);padding:22px 22px 18px;font-variant-numeric:tabular-nums;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(0,0,0,.35);position:relative}
+.receipt:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(-45deg,transparent 6px,#fff 0) 0 0/12px 8px,linear-gradient(45deg,transparent 6px,#fff 0) 0 0/12px 8px}
+.r-head{text-align:center;border-bottom:1px dashed #999;padding-bottom:10px;margin-bottom:10px}
+.r-head b{font-size:22px;letter-spacing:.3em;display:block}
+.r-head small{color:var(--sub);font-size:12px}
+.r-meta{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:0 10px;margin-bottom:10px}
+.r-meta dt{color:var(--sub)}.r-meta dd{margin:0;word-break:break-all}
+table.r{width:100%;border-collapse:collapse;font-size:14px}
+table.r th{font-weight:500;color:var(--sub);font-size:12px;text-align:right;border-bottom:1px dashed #999;padding:4px 0}
+table.r th:first-child{text-align:left}
+table.r td{padding:5px 0;text-align:right}
+table.r td:first-child{text-align:left}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}
+.tot{border-top:1px dashed #999;margin-top:8px;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline}
+.tot b{font-size:30px;color:var(--green)}
+.bar{display:flex;height:10px;border-radius:2px;overflow:hidden;margin:8px 0 4px;background:#eee}
+.bar i{display:block;height:100%}
+.verdicts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.v{border:1px solid var(--line);background:var(--card);padding:12px;border-radius:8px}
+.v small{display:block;color:var(--sub);font-size:12px;line-height:1.4}
+.v b{display:block;font-size:20px;margin:4px 0 2px;color:var(--green)}
+.v p{margin:0;font-size:13px;color:var(--sub)}
+@media (max-width:420px){.verdicts{grid-template-columns:1fr}}
+.out{margin-top:28px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.box header{all:unset;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.box h3{font-size:15px;margin:0}
+.box .note{font-size:12px;color:var(--sub);margin:4px 0 0}
+.box textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fff;color:var(--ink);resize:vertical;min-height:44px}
+.count{font-size:12px;color:var(--sub)}
+.count.over{color:#b3261e;font-weight:700}
+.mine{margin:10px 0 0;font-size:14px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--sub)}
+footer ol{padding-left:18px;margin:6px 0}
+footer li{margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><h1>몫</h1><p>AI와 나, 누가 얼마나 했나</p></div>
+  <p class="lede">작업 단계마다 <b>내가 · 같이 · AI가</b>를 고르면, 내 작품의 AI 활용 단계와 그대로 붙여 넣을 공개문, 공유용 영수증이 바로 나옵니다. 입력한 내용은 이 브라우저 밖으로 보내지 않습니다.</p>
+  <p class="fact">조선일보 신춘문예 응모자 3,520명 가운데 472명이 AI 사용 내역을 적은 별지를 냈습니다. 조선일보는 이 별지를 A·B·C 세 그룹으로 나눴고, B 그룹(285명)이 가장 많았습니다.<br><small>조선일보, 2026.12.11 · 아래 근거 1</small></p>
+</header>
+
+<div class="grid">
+<section aria-labelledby="h-in">
+  <h2 id="h-in">1. 무엇을, 무엇으로 만들었나요</h2>
+  <p class="hint">비워 두면 영수증에 '이름 없음'으로 찍힙니다.</p>
+  <div class="field"><label for="f-title">작품 이름</label><input id="f-title" maxlength="40" placeholder="예: 회의록 요약기"></div>
+  <div class="field"><label for="f-maker">만든 사람 (이름·필명·팀명)</label><input id="f-maker" maxlength="40" placeholder="예: 새벽 세 시"></div>
+  <div class="field"><label for="f-tools">사용한 AI</label><input id="f-tools" maxlength="60" placeholder="예: ChatGPT · Claude"></div>
+
+  <h2 style="margin-top:22px">2. 단계마다, 누가 했나요</h2>
+  <p class="hint">같이 = AI에게 피드백을 받거나 함께 대화하며 만든 경우. 그 단계가 없었으면 '안 함'.</p>
+  <div class="steps" id="steps"></div>
+  <div class="quick">
+    <button type="button" id="b-reset">모두 '나'로</button>
+    <button type="button" id="b-self">이 도구의 영수증 보기</button>
+  </div>
+</section>
+
+<section class="sticky" aria-labelledby="h-out" aria-live="polite">
+  <h2 id="h-out" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">결과</h2>
+  <div class="receipt" id="receipt"></div>
+  <div class="verdicts">
+    <div class="v"><small>첫선 심사·윤리 헌장 제2조 3단계<br>(A 교정·조사 / B 피드백·공동 구성 / C 주저자)</small><b id="v-abc">—</b><p id="v-abc-why"></p></div>
+    <div class="v"><small>출판·저작자 12개 단체<br>「AI 사용 원칙」 제7조 3단계</small><b id="v-law">—</b><p id="v-law-why"></p></div>
+  </div>
+  <div class="quick"><button type="button" class="primary" id="b-png">영수증 그림 내려받기</button><button type="button" id="b-copyall">공개문 전부 복사</button></div>
+</section>
+</div>
+
+<section class="out" aria-labelledby="h-copy">
+  <h2 id="h-copy">3. 그대로 붙여 넣으세요</h2>
+  <p class="hint">고른 대로 만든 초안입니다. 내 사정에 맞게 고쳐 쓰세요.</p>
+  <div class="box"><header><h3>첫선 '사용한 AI' 칸 <span class="count" id="c-cs"></span></h3><button type="button" data-copy="o-cs">복사</button></header><textarea id="o-cs" rows="1" readonly></textarea><p class="note">첫선 출품 화면의 '사용한 AI' 칸은 40자까지 들어갑니다.</p></div>
+  <div class="box"><header><h3>작품 소개 끝에 붙일 한 줄</h3><button type="button" data-copy="o-line">복사</button></header><textarea id="o-line" rows="2" readonly></textarea><p class="note">첫선 저작권 자가진단이 권하는 "AI는 ○○에 썼고, ○○는 직접 했다" 꼴입니다.</p></div>
+  <div class="box"><header><h3>공모전·신춘문예 별지용 활용 내역</h3><button type="button" data-copy="o-long">복사</button></header><textarea id="o-long" rows="13" readonly></textarea><p class="note">사용 도구, 활용 목적과 범위, 사람이 한 일, 검증을 나눠 적었습니다. 응모처 공고가 정한 양식이 있으면 그 양식을 따르세요(근거 3).</p></div>
+  <div class="box"><header><h3>책·전자책 판권면 표시</h3><button type="button" data-copy="o-pub">복사</button></header><textarea id="o-pub" rows="2" readonly></textarea><p class="note">원칙 제7조는 제2·3단계일 때 판권면이나 눈에 띄는 곳에 표시하기를 권장하고, 제1단계는 별도 표시를 두지 않습니다.</p></div>
+  <div class="box"><header><h3>깃허브 README 배지</h3><button type="button" data-copy="o-md">복사</button></header><textarea id="o-md" rows="2" readonly></textarea></div>
+  <p class="mine" id="mine"></p>
+</section>
+
+<footer>
+  <b>근거</b>
+  <ol>
+    <li>조선일보 황지윤, 「신춘문예 'AI 얼마나 썼나' 확인해 보니… AI에 맡긴 글은 모두 탈락」, 2026.12.11 — 응모자 3,520명 중 472명 AI 별지, A 161·B 285·C 26명. A는 교정·교열이나 자료 조사 등 최소한, B는 피드백을 받거나 함께 대화하며 글의 일부를 생성, C는 AI가 주 저자. <a href="https://n.news.naver.com/article/023/0004014702?sid=103" rel="noopener">기사</a></li>
+    <li>「독자를 위한 출판사와 저작자의 AI 사용 원칙」, 한국출판인회의 등 12개 단체, 2026.9 — 제7조 '인간의 검증 여부'에 따른 3단계(인간 저작물 / AI 보조 저작물 / AI 생성 출판물). <a href="https://kopus.org/ai-principles.html" rel="noopener">원문</a></li>
+    <li>신춘문예 공고 — 경향신문: 원고 맨 앞장에 AI 사용 여부, 쓴 경우 사용 도구와 활용 목적 및 범위. 서울신문: 별지에 활용 범위와 정도. <a href="https://www.khan.co.kr/article/202611060600061" rel="noopener">경향</a> · <a href="https://www.seoul.co.kr/news/life/culture-news/2026/11/02/20261102001005" rel="noopener">서울</a></li>
+    <li>문화체육관광부·한국저작권위원회, 「생성형 인공지능 활용 저작물의 저작권 등록 안내서」, 2025.6, 22쪽 — "GAI 활용 저작물에 대한 저작권 등록의 효력은 인간의 창작적 기여가 있는 부분에만 미침". <a href="https://www.copyright.or.kr/notify/notice/view.do?brdctsno=55402" rel="noopener">안내서 모음</a></li>
+    <li>첫선 심사·윤리 헌장 제2조 — "출품할 때 사용한 AI 도구와 어디에 썼는지 적습니다." <a href="https://cheotseon.com/" rel="noopener">첫선</a></li>
+  </ol>
+  <p>두 단계 판정은 위 문서의 정의를 고른 답에 맞춰 옮긴 참고 계산입니다. 공식 판정이나 법률 자문이 아니며, 최종 판단은 응모처와 출판사의 몫입니다.</p>
+  <p id="self-note">이 도구의 몫: 기획·자료 조사·문구·코드·그림을 AI(Claude)가 맡았고, 사람(조타)은 첫선에 내기로 정하고 출품했습니다. '이 도구의 영수증 보기'를 누르면 그대로 찍힙니다.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const STEPS=[
+ {id:'idea',name:'아이디어·주제',what:'무엇을 만들지 정하기'},
+ {id:'research',name:'자료 조사',what:'사실·참고 자료 찾기'},
+ {id:'outline',name:'개요·구성',what:'목차·줄거리·화면 흐름 짜기'},
+ {id:'draft',name:'초안',what:'글·코드·그림의 첫 판 만들기'},
+ {id:'revise',name:'고쳐 쓰기·편집',what:'고르고 다듬고 배열하기'},
+ {id:'visual',name:'이미지·디자인',what:'그림·표지·화면 꾸미기'},
+ {id:'proof',name:'맞춤법·교정',what:'틀린 글자·문장 바로잡기'},
+ {id:'verify',name:'검수·최종 판단',what:'사실 확인, 내보낼지 결정'}];
+const OPTS=[['me','나'],['both','같이'],['ai','AI'],['na','안 함']];
+const COL={me:'#1d4d3f',both:'#7a9a8c',ai:'#c9b79a'};
+const SELF={title:'몫 — AI 기여 영수증',maker:'조타',tools:'Claude',pick:{idea:'ai',research:'ai',outline:'ai',draft:'ai',revise:'ai',visual:'ai',proof:'ai',verify:'ai'}};
+const $=s=>document.querySelector(s);
+const stepsEl=$('#steps');
+STEPS.forEach(s=>{
+  const f=document.createElement('fieldset');
+  f.innerHTML=`<legend class="lg">${s.name}</legend><p class="what">${s.what}</p><div class="seg">${OPTS.map(([v,l])=>`<label><input type="radio" name="${s.id}" value="${v}"${v==='me'?' checked':''}><span>${l}</span></label>`).join('')}</div>`;
+  stepsEl.appendChild(f);
+});
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b};
+const list=a=>a.map(s=>s.name).join(', ');
+function state(){
+  const pick={};STEPS.forEach(s=>pick[s.id]=document.querySelector(`input[name=${s.id}]:checked`).value);
+  return {title:$('#f-title').value.trim(),maker:$('#f-maker').value.trim(),tools:$('#f-tools').value.trim(),pick};
+}
+function judge(p){
+  const by=k=>STEPS.filter(s=>p[s.id]===k);
+  const used=STEPS.filter(s=>p[s.id]==='ai'||p[s.id]==='both');
+  const usedIds=used.map(s=>s.id);
+  const live=STEPS.filter(s=>p[s.id]!=='na');
+  const score=live.length?Math.round(live.reduce((t,s)=>t+(p[s.id]==='me'?1:p[s.id]==='both'?.5:0),0)/live.length*100):0;
+  let abc,abcWhy;
+  const coreAI=['idea','draft','revise','visual'].filter(k=>p[k]==='ai').length;
+  if(!used.length){abc='AI 안 씀';abcWhy='고른 단계 모두 사람이 했습니다.'}
+  else if(p.draft==='ai'||coreAI>=2){abc='C 주저자';abcWhy=p.draft==='ai'?'초안을 AI가 만들었습니다.':'핵심 단계 둘 이상을 AI가 했습니다.'}
+  else if(usedIds.every(k=>k==='research'||k==='proof')){abc='A 교정·조사';abcWhy='AI를 자료 조사·교정에만 썼습니다.'}
+  else{abc='B 피드백·공동 구성';abcWhy='AI와 함께 만든 단계가 있습니다.'}
+  let law,lawWhy;
+  if(usedIds.every(k=>['proof','outline','research'].includes(k))){law='제1단계 인간 저작물';lawWhy=used.length?'교정·교열·개요 짜기처럼 제한적인 용도로만 썼습니다(자료 조사는 제13조가 든 보조 용도). 별도 표시 없음.':'AI를 쓰지 않았습니다. 별도 표시 없음.'}
+  else if(p.verify==='me'||p.verify==='both'){law='제2단계 AI 보조 저작물';lawWhy='AI가 만든 부분을 사람이 최종 통제·검증했습니다. 표시 권장.'}
+  else{law='제3단계 AI 생성 출판물';lawWhy='AI가 만든 부분에 사람의 최종 검증이 없습니다. 표시 권장.'}
+  return {me:by('me'),both:by('both'),ai:by('ai'),used,score,abc,abcWhy,law,lawWhy};
+}
+function texts(st,j){
+  const tools=st.tools||'AI';const T=st.title||'이름 없음';
+  const abcShort=j.abc==='AI 안 씀'?'AI 안 씀':j.abc[0]+'단계';
+  let cs=j.used.length?`${tools} (${abcShort}: ${list(j.used)})`:'사용 안 함';
+  if(cs.length>40){cs=`${tools} (${abcShort})`;if(cs.length>40)cs=cs.slice(0,40)}
+  const parts=[];
+  if(j.ai.length)parts.push(`AI는 ${list(j.ai)}에 썼고`);
+  if(j.both.length)parts.push(`${list(j.both)}${josa(list(j.both),'은','는')} AI와 함께 했고`);
+  let line;
+  if(!j.used.length)line='AI는 쓰지 않았고, 모든 단계를 직접 했다.';
+  else if(!j.me.length&&!j.both.length)line='모든 단계를 AI가 했고, 사람은 공개하기로 정했다.';
+  else if(!j.me.length)line=(j.ai.length?`AI는 ${list(j.ai)}에 썼고, `:'')+`${list(j.both)}${josa(list(j.both),'은','는')} AI와 함께 했다.`;
+  else line=parts.join(', ')+(parts.length?', ':'')+`${list(j.me)}${josa(list(j.me),'은','는')} 직접 했다.`;
+  const L=[];
+  L.push(`[AI 활용 내역] ${T}${st.maker?' — '+st.maker:''}`);
+  L.push(`사용 도구: ${j.used.length?tools:'없음'}`);
+  L.push('활용 목적과 범위:');
+  STEPS.forEach(s=>{const v=st.pick[s.id];if(v==='na')return;L.push(`- ${s.name}: ${v==='me'?'사람이 함':v==='both'?'사람과 AI가 함께 함':'AI가 함'}`)});
+  L.push(`사람이 한 일: ${j.me.length||j.both.length?[list(j.me),j.both.length?list(j.both)+'(AI와 함께)':''].filter(Boolean).join(', '):'단계 작업 없음 — 작품을 공개하기로 정함'}`);
+  L.push(`검증: ${st.pick.verify==='me'?'최종 검수와 판단은 사람이 했다.':st.pick.verify==='both'?'최종 검수는 사람과 AI가 함께 했다.':st.pick.verify==='ai'?'최종 검수도 AI가 했다.':'따로 검수하지 않았다.'}`);
+  L.push(`참고 단계: 첫선 3단계 ${j.abc} / 출판 원칙 ${j.law}`);
+  const pub=j.law.startsWith('제1')?'제1단계(인간 저작물)는 원칙상 별도 표시를 두지 않습니다.':`이 책은 「독자를 위한 출판사와 저작자의 AI 사용 원칙」 제7조의 ${j.law.replace(/^(제\d단계) (.+)$/,'$1($2)')}에 해당합니다. 사용한 AI: ${tools}. 활용 범위: ${list(j.used)}.`;
+  const enc=s=>encodeURIComponent(s.replace(/-/g,'--').replace(/_/g,'__').replace(/ /g,'_'));
+  const md=`![AI 기여](https://img.shields.io/badge/${enc('AI 기여')}-${enc(abcShort+' · 내 몫 '+j.score+'%')}-1d4d3f)`;
+  return {cs,line,long:L.join('\n'),pub,md};
+}
+function receiptHTML(st,j){
+  const rows=STEPS.filter(s=>st.pick[s.id]!=='na').map(s=>{const v=st.pick[s.id];const lab=v==='me'?'나':v==='both'?'같이':'AI';return `<tr><td>${s.name}</td><td><span class="dot" style="background:${COL[v]}"></span> ${lab}</td></tr>`}).join('');
+  const n=STEPS.filter(s=>st.pick[s.id]!=='na').length||1;
+  const w=k=>STEPS.filter(s=>st.pick[s.id]===k).length/n*100;
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  return `<div class="r-head"><b>몫 영수증</b><small>AI CONTRIBUTION RECEIPT</small></div>
+  <dl class="r-meta"><dt>작품</dt><dd>${esc(st.title||'이름 없음')}</dd><dt>만든 사람</dt><dd>${esc(st.maker||'이름 없음')}</dd><dt>사용한 AI</dt><dd>${esc(j.used.length?(st.tools||'AI'):'없음')}</dd><dt>발행</dt><dd>${new Date().toLocaleDateString('ko-KR')}</dd></dl>
+  <table class="r"><thead><tr><th>단계</th><th>한 쪽</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="bar" aria-hidden="true"><i style="width:${w('me')}%;background:${COL.me}"></i><i style="width:${w('both')}%;background:${COL.both}"></i><i style="width:${w('ai')}%;background:${COL.ai}"></i></div>
+  <div class="tot"><span>내 몫</span><b>${j.score}%</b></div>
+  <div style="font-size:12px;color:#5b6360;text-align:right">나 1 · 같이 0.5 · AI 0으로 센 평균</div>`;
+}
+let cur;
+function render(){
+  const st=state(),j=judge(st.pick),t=texts(st,j);cur={st,j,t};
+  $('#receipt').innerHTML=receiptHTML(st,j);
+  $('#v-abc').textContent=j.abc;$('#v-abc-why').textContent=j.abcWhy;
+  $('#v-law').textContent=j.law;$('#v-law-why').textContent=j.lawWhy;
+  $('#o-cs').value=t.cs;$('#o-line').value=t.line;$('#o-long').value=t.long;$('#o-pub').value=t.pub;$('#o-md').value=t.md;
+  const c=$('#c-cs');c.textContent=`${t.cs.length}/40자`;c.classList.toggle('over',t.cs.length>40);
+  const mine=j.me.concat(j.both);
+  $('#mine').textContent=mine.length?`내 창작적 기여로 설명하기 좋은 곳: ${list(mine)}. 저작권 등록의 효력은 사람의 창작적 기여가 있는 부분에만 미칩니다(근거 4).`:'사람이 한 단계가 없으면, 저작권 등록 안내서 기준으로 등록할 수 있는 부분이 남지 않을 수 있습니다(근거 4).';
+}
+document.addEventListener('input',render);document.addEventListener('change',render);
+$('#b-reset').onclick=()=>{document.querySelectorAll('.seg input[value=me]').forEach(i=>i.checked=true);render()};
+$('#b-self').onclick=()=>{$('#f-title').value=SELF.title;$('#f-maker').value=SELF.maker;$('#f-tools').value=SELF.tools;Object.entries(SELF.pick).forEach(([k,v])=>document.querySelector(`input[name=${k}][value=${v}]`).checked=true);render();$('#receipt').scrollIntoView({behavior:'smooth',block:'center'})};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)};
+async function copy(s){try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('복사했습니다')}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($('#'+b.dataset.copy).value));
+$('#b-copyall').onclick=()=>copy([cur.t.cs,cur.t.line,cur.t.long,cur.t.pub].join('\n\n'));
+$('#b-png').onclick=async()=>{
+  await document.fonts.ready;
+  const {st,j}=cur,F='"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif';
+  const live=STEPS.filter(s=>st.pick[s.id]!=='na');const W=720,H=650+live.length*46;
+  const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);
+  x.fillStyle='#f6f1e7';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.fillRect(60,30,W-120,H-60);
+  x.fillStyle='#1c2321';x.textAlign='center';x.font=`700 34px ${F}`;x.fillText('몫 영 수 증',W/2,92);
+  x.font=`500 13px ${F}`;x.fillStyle='#5b6360';x.fillText('AI CONTRIBUTION RECEIPT',W/2,116);
+  const dash=y=>{x.strokeStyle='#999';x.setLineDash([5,4]);x.beginPath();x.moveTo(90,y);x.lineTo(W-90,y);x.stroke();x.setLineDash([])};
+  dash(136);x.textAlign='left';let y=170;
+  const fit=(s,m)=>{let t=s;while(x.measureText(t).width>m&&t.length>1)t=t.slice(0,-1);return t===s?s:t+'…'};
+  [['작품',st.title||'이름 없음'],['만든 사람',st.maker||'이름 없음'],['사용한 AI',j.used.length?(st.tools||'AI'):'없음'],['발행',new Date().toLocaleDateString('ko-KR')]].forEach(([k,v])=>{x.font=`500 16px ${F}`;x.fillStyle='#5b6360';x.fillText(k,96,y);x.fillStyle='#1c2321';x.font=`600 16px ${F}`;x.fillText(fit(v,380),220,y);y+=30});
+  dash(y-8);y+=26;
+  live.forEach(s=>{const v=st.pick[s.id];x.font=`500 19px ${F}`;x.fillStyle='#1c2321';x.textAlign='left';x.fillText(s.name,96,y);x.textAlign='right';x.fillText(v==='me'?'나':v==='both'?'같이':'AI',W-96,y);x.fillStyle=COL[v];x.fillRect(W-170,y-14,14,14);y+=46});
+  x.textAlign='left';dash(y-22);
+  const n=live.length||1;let bx=96;['me','both','ai'].forEach(k=>{const w=(W-192)*live.filter(s=>st.pick[s.id]===k).length/n;x.fillStyle=COL[k];x.fillRect(bx,y,w,14);bx+=w});
+  y+=60;x.fillStyle='#1c2321';x.font=`600 22px ${F}`;x.fillText('내 몫',96,y);x.textAlign='right';x.fillStyle='#1d4d3f';x.font=`800 52px ${F}`;x.fillText(j.score+'%',W-96,y+6);
+  y+=50;x.textAlign='left';x.font=`600 16px ${F}`;x.fillStyle='#1c2321';x.fillText('첫선 3단계  '+j.abc,96,y);y+=28;x.fillText('출판 원칙   '+j.law,96,y);
+  y+=40;for(let i=0;i<64;i++){const h=(i*7+j.score*3)%5;x.fillStyle='#1c2321';x.fillRect(96+i*8.2,y,h%2?2:4,36)}
+  x.font=`500 13px ${F}`;x.fillStyle='#5b6360';x.textAlign='center';x.fillText('jisangj03-dev.github.io/mok · 참고 계산, 공식 판정 아님',W/2,H-46);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`몫영수증_${(st.title||'작품').replace(/[\\/:*?"<>|]/g,'')}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png');
+  toast('영수증 그림을 내려받았습니다');
+};
+render();
+</script>
+</body>
+</html>
