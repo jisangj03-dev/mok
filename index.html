@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>몫 — AI 기여 영수증</title>
-<meta name="description" content="AI와 나, 누가 얼마나 했나. 작업 단계마다 고르면 AI 활용 단계, 첫선·신춘문예용 공개문, 공유용 영수증이 바로 나옵니다.">
+<meta name="description" content="AI와 나, 누가 얼마나 했나. 작업 단계마다 고르면 AI 활용 단계, 첫선·공모전 제출용 AI 사용 공개문, 공유용 영수증이 바로 나옵니다.">
 <meta property="og:title" content="몫 — AI 기여 영수증">
 <meta property="og:description" content="AI와 나, 누가 얼마나 했나. 단계마다 고르면 AI 활용 공개문과 영수증이 바로 나옵니다.">
 <meta property="og:image" content="https://jisangj03-dev.github.io/mok/cover.png">
@@ -129,6 +129,10 @@ h2 .n{display:inline-block;min-width:1.4em;color:var(--sub);font-weight:600;font
 .v{border-top:1px solid var(--rule);padding-top:12px}
 .v h3{margin:0;font-size:13px;font-weight:600;color:var(--sub);line-height:1.45}
 .v strong{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;margin:2px 0 4px}
+.v.main{border-top:1.5px solid var(--ink)}
+.v.main strong{font-size:30px;letter-spacing:-.02em;margin:4px 0 6px}
+.v.sub2 strong{font-size:16px}
+.v.sub2 p{color:var(--sub);font-size:13.5px}
 .v p{margin:0;font-size:14px;line-height:1.55}
 .gap{font-size:13.5px;color:var(--sub);margin:0;padding-top:12px;border-top:1px solid var(--rule)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -210,7 +214,7 @@ footer p{margin:0 0 10px}
 <div class="grid">
 <main>
 <div class="lede">
-  <p class="big">AI와 나, 누가 얼마나 했나. 작업 단계마다 <b>나 · 같이 · AI</b>를 고르면 첫선 '사용한 AI' 칸 문구, 작품 소개 한 줄, 신춘문예 별지 초안, 공유용 영수증이 바로 나옵니다.</p>
+  <p class="big">AI와 나, 누가 얼마나 했나. 작업 단계마다 <b>나 · 같이 · AI</b>를 고르면 첫선 '사용한 AI' 칸 문구, 작품 소개 한 줄, 공모전 제출용 AI 사용 별지, 공유용 영수증이 바로 나옵니다.</p>
   <p class="fact">조선일보 신춘문예 응모자 <b>3,520명</b> 가운데 <b>472명</b>이 AI 사용 내역 별지를 냈습니다(2026.12.11 보도, 근거 1).</p>
 </div>
   <section class="block" aria-labelledby="h-ex">
@@ -242,8 +246,8 @@ footer p{margin:0 0 10px}
 
   <section class="block verdicts" aria-labelledby="h-v">
     <h2 id="h-v" class="sr">판정</h2>
-    <div class="v"><h3>A·B·C 단계 · 누가 주로 만들었나</h3><strong id="v-abc"></strong><p id="v-abc-why"></p></div>
-    <div class="v"><h3>출판 원칙 단계 · 사람이 고치고 검증했나</h3><strong id="v-law"></strong><p id="v-law-why"></p></div>
+    <div class="v main"><h3>첫선·공모전에 밝힐 단계 · A·B·C · 누가 주로 만들었나</h3><strong id="v-abc"></strong><p id="v-abc-why"></p></div>
+    <div class="v sub2"><h3>책으로 낼 때 참고 · 출판 원칙 단계 · 사람이 고치고 검증했나</h3><strong id="v-law"></strong><p id="v-law-why"></p></div>
     <p class="gap" id="v-gap" hidden></p>
   </section>
 </main>
@@ -271,7 +275,7 @@ footer p{margin:0 0 10px}
         <div class="box"><header><h3>작품 소개 끝에 붙일 한 줄</h3><button type="button" class="small-btn" data-copy="o-line">복사</button></header><textarea id="o-line" rows="3" readonly aria-label="작품 소개 끝 한 줄"></textarea><p>첫선은 AI가 어느 단계였는지 작품 소개에 한 줄로 적어 달라고 안내합니다(근거 5).</p></div>
       </div>
     </div>
-    <div class="box"><header><h3>공모전·신춘문예 별지용 활용 내역</h3><button type="button" class="small-btn" data-copy="o-long">복사</button></header><textarea id="o-long" rows="14" readonly aria-label="별지용 활용 내역"></textarea><p>밑줄 자리에 AI에게 무엇을 시켰는지 구체적으로 채우세요. 응모처 공고가 정한 양식이 있으면 그 양식을 따르세요(근거 3).</p></div>
+    <div class="box"><header><h3>공모전 제출용 AI 사용 별지</h3><button type="button" class="small-btn" data-copy="o-long">복사</button></header><textarea id="o-long" rows="14" readonly aria-label="별지용 활용 내역"></textarea><p>밑줄 자리에 AI에게 무엇을 시켰는지 구체적으로 채우세요. 응모처 공고가 정한 양식이 있으면 그 양식을 따르세요(근거 3).</p></div>
     <div>
       <div class="box"><header><h3 id="h-pub">책·전자책 판권면 표시</h3><button type="button" class="small-btn" data-copy="o-pub">복사</button></header><textarea id="o-pub" rows="4" readonly aria-labelledby="h-pub"></textarea><p id="pub-note"></p></div>
       <div class="box" style="margin-top:30px"><header><h3>깃허브 README 배지</h3><button type="button" class="small-btn" data-copy="o-md">복사</button></header><textarea id="o-md" rows="3" readonly aria-label="README 배지 마크다운"></textarea></div>
@@ -294,8 +298,8 @@ footer p{margin:0 0 10px}
   <div>
     <h2>이 판정은</h2>
     <p>첫선 AI 등단전 출품작이며, 첫선이 만든 공식 도구가 아닙니다. 위 문서의 정의를 고른 답에 맞춰 옮긴 참고 계산이고, 법률 자문이 아닙니다. 최종 판단은 응모처와 출판사의 몫입니다.</p>
-    <p>내 몫은 단계마다 나 1, 같이 0.5, AI 0을 주고 초안·코드 작성은 3배, 구상·기획과 퇴고·디버깅은 2배로 가중한 평균입니다.</p>
-    <p>A·B·C는 조선일보 신춘문예가 출판 원칙을 참고해 나눈 그룹이고, 첫선 헌장도 같은 이름을 씁니다(근거 1·5). 이 도구는 A·B·C를 본문 첫 판(초안·코드)을 누가 만들었는지로, 출판 원칙 단계를 AI가 만든 부분을 사람이 고치거나 검증했는지로 가렸습니다. 사람이 한 단계가 하나도 없으면 C로 봅니다. 자료 조사·개요·교정·사실 확인(테스트)·공개(출시) 결정, AI와 함께 한 발상을 보조 용도로 보고, 사실 확인·공개 결정만 AI가 한 경우를 A로 본 것은 제7조·제13조와 기사 정의를 읽은 이 도구의 해석입니다.</p>
+    <p>내 몫의 가중치는 이 도구가 정한 값입니다. 단계마다 나 1, 같이 0.5, AI 0을 주고 초안·코드 작성은 3배, 구상·기획과 퇴고·디버깅은 2배로 가중한 평균입니다.</p>
+    <p>A·B·C는 조선일보 신춘문예가 출판 원칙을 참고해 나눈 그룹이고, 첫선 헌장도 같은 이름을 씁니다(근거 1·5). 이 도구는 A·B·C를 본문 첫 판(초안·코드)을 누가 만들었는지로, 출판 원칙 단계를 AI가 만든 부분을 사람이 고치거나 검증했는지로 가렸습니다. 사람이 하거나 함께 한 단계가 하나도 없으면 C·제3단계로 봅니다. 사람의 퇴고·디버깅은 AI가 본문·코드·발상을 만든 경우에만 검증으로 셉니다. 자료 조사·개요·교정·사실 확인(테스트)·공개(출시) 결정, AI와 함께 한 발상을 보조 용도로 보고, 사실 확인·공개 결정만 AI가 한 경우를 A로 본 것은 제7조·제13조와 기사 정의를 읽은 이 도구의 해석입니다.</p>
     <h2 style="margin-top:22px">이 도구의 몫</h2>
     <p id="self-note">AI(Claude)가 기획·자료 조사·설계·코드·디버깅·디자인·문구 교정·테스트를 맡아 만들었고, 사람(조타)은 첫선에 내기로 정하고 출품했습니다. 그래서 이 도구 자신은 A·B·C 단계 C 주저자, 출판 원칙 제3단계로 찍힙니다. 위 예시의 '이 도구(몫) 자신'을 누르면 그대로 확인할 수 있습니다.</p>
   </div>
@@ -323,7 +327,7 @@ const PRESETS=[
  {id:'self',label:'이 도구(몫) 자신',kind:'app',title:'몫 — AI 기여 영수증',maker:'조타',tools:'Claude',p:'aaaaaaaam'},
  {id:'app',label:'웹앱 · 코드는 AI',kind:'app',title:'(예시) 동네 분리수거 알리미',maker:'',tools:'ChatGPT · Claude',p:'mababaamm'},
  {id:'story',label:'단편소설 · AI와 퇴고',kind:'text',title:'(예시) 단편소설',maker:'',tools:'ChatGPT',p:'mbbmbaamm'},
- {id:'poem',label:'시집 · 교정만 AI',kind:'text',title:'(예시) 시집',maker:'',tools:'Claude',p:'mammmnamm'}
+ {id:'poem',label:'시집 · 조사·교정만 AI',kind:'text',title:'(예시) 시집',maker:'',tools:'Claude',p:'mammmnamm'}
 ];
 const $=s=>document.querySelector(s);
 const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b};
@@ -353,15 +357,16 @@ function judge(p){
   else if(!S.some(s=>p[s.id]==='me'||p[s.id]==='both')){abc='C 주저자';abcWhy='사람이 하거나 함께 한 단계가 없습니다. 고른 단계를 모두 AI가 했습니다.'}
   else if(p.draft==='ai'){abc='C 주저자';abcWhy=`본문 첫 판(${D})을 AI가 만들었습니다. 조선일보 분류의 'AI가 주 저자'에 해당합니다.`}
   else if(used.every(s=>MINOR.includes(s.id))){abc='A 교정·조사';abcWhy=used.every(s=>EDIT.includes(s.id))?`AI를 ${names(used)}에만 썼습니다. 교정·교열이나 자료 조사 같은 최소한의 활용입니다.`:`AI를 ${names(used)}에만 썼고, 작품 내용은 만들지 않았습니다. 이 도구는 이를 A(교정·교열·자료 조사 같은 최소한의 활용)로 봅니다.`}
-  else{const g=used.filter(s=>!MINOR.includes(s.id));abc='B 피드백·공동 구성';abcWhy=`${names(g)}에 AI가 참여했고, 본문 첫 판(${D})은 ${p.draft==='me'?'사람이 만들었습니다':p.draft==='both'?'사람과 AI가 함께 만들었습니다':"'안 함'으로 골랐습니다"}.`}
+  else{const g=used.filter(s=>!MINOR.includes(s.id));abc='B 피드백·공동 구성';abcWhy=`${g.length===used.length?`AI가 ${names(g)}에 참여했습니다. 교정·조사를 넘는 참여입니다.`:`AI가 ${names(used)}에 참여했습니다. 그중 ${names(g)}${josa(last(g),'은','는')} 교정·조사를 넘는 참여입니다.`} 본문 첫 판(${D})은 ${p.draft==='me'?'사람이 만들었습니다':p.draft==='both'?'사람과 AI가 함께 만들었습니다':"'안 함'으로 골랐습니다"}.`}
   const gen=used.filter(s=>!ASSIST.includes(s.id)&&!(s.id==='idea'&&p.idea==='both'));
   let law,lawWhy;
   if(!used.length){law='제1단계 인간 저작물';lawWhy='AI를 쓰지 않았습니다. 별도 표시 없음.'}
+  else if(!S.some(s=>p[s.id]==='me'||p[s.id]==='both')){law='제3단계 AI 생성 출판물';lawWhy='사람이 하거나 함께 한 단계가 없습니다. AI 사용을 표시하기를 권장합니다.'}
   else if(!gen.length){law='제1단계 인간 저작물';lawWhy=`AI를 ${names(used)}에만 보조로 썼습니다. 원칙은 이 단계에 별도 표시를 두지 않습니다.`}
   else{
-    const hum=S.filter(s=>['revise','verify'].includes(s.id)&&(p[s.id]==='me'||p[s.id]==='both'));
-    if(hum.length){law='제2단계 AI 보조 저작물';lawWhy=`AI가 ${names(used)}에 참여했고, 사람이 ${names(hum)}에서 고치거나 검증했습니다. AI 사용을 표시하기를 권장합니다.`}
-    else{law='제3단계 AI 생성 출판물';lawWhy=`AI가 ${names(used)}에 참여했고, ${p.draft==='me'?`본문 첫 판(${D})은 사람이 썼지만 `:''}${S[4].name}${josa(S[4].name,'과','와')} ${S[7].name}에 사람의 손이 없습니다. AI 사용을 표시하기를 권장합니다.`}
+    const own=gen.some(s=>s.id!=='visual'),hum=S.filter(s=>(s.id==='verify'||(s.id==='revise'&&own))&&(p[s.id]==='me'||p[s.id]==='both'));
+    if(hum.length){law='제2단계 AI 보조 저작물';lawWhy=`AI가 ${names(used)}에 참여했고, 사람이 ${names(hum)}에서 AI가 만든 부분을 고치거나 검증했습니다. AI 사용을 표시하기를 권장합니다.`}
+    else{law='제3단계 AI 생성 출판물';lawWhy=`AI가 ${names(used)}에 참여했고, AI가 만든 부분(${names(gen)})을 사람이 고치거나 검증한 단계가 없습니다. AI 사용을 표시하기를 권장합니다.`}
   }
   const ia={'AI 안 씀':1,'A 교정·조사':1,'B 피드백·공동 구성':2,'C 주저자':3}[abc],il=+law[1];
   const gap=ia===il?'':'두 단계가 갈렸습니다. 이 도구는 A·B·C를 본문 첫 판을 누가 만들었나로, 출판 원칙 단계를 AI가 만든 부분을 사람이 고치고 검증했나로 가렸습니다.';
@@ -399,21 +404,22 @@ function texts(st,j){
 const lab={me:'나',both:'같이',ai:'AI'};
 function hashNo(st){let h=7;for(const c of IDS.map(id=>CODE[st.pick[id]]).join('')+st.title)h=(h*31+c.charCodeAt(0))%9973;return String(h).padStart(4,'0')}
 const today=()=>{const d=new Date();return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`};
+let made='';const stamp=()=>made||today();
 function SEAL(abc){
   const none=abc==='AI 안 씀',L=none?'사람':abc[0],sub=none?'AI 안 씀':{A:'교정·조사',B:'공동 구성',C:'주저자'}[abc[0]];
   return `<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60 m-45 0 a45 45 0 1 1 90 0 a45 45 0 1 1 -90 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-size="10.5" font-weight="700" fill="currentColor"><textPath href="#ring" textLength="276" lengthAdjust="spacing">AI 활용 3단계 · 스스로 밝힌 기록 · 몫 영수증 ·</textPath></text><text x="60" y="${none?68:72}" text-anchor="middle" font-size="${none?22:40}" font-weight="800" fill="currentColor" font-family="Switzer,'Pretendard Variable',sans-serif">${L}</text><text x="60" y="${none?84:88}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${sub}</text></svg>`;
 }
 function receiptHTML(st,j){
   const S=steps(),tw=j.live.reduce((t,s)=>t+W[s.id],0),wid=k=>S.filter(s=>st.pick[s.id]===k).reduce((t,s)=>t+W[s.id],0)/tw*100;
-  return `<div class="rc-h"><b>몫</b><span>AI 기여 영수증 No.${hashNo(st)}<br>${today()}</span></div>
+  return `<div class="rc-h"><b>몫</b><span>AI 기여 영수증 No.${hashNo(st)}<br>${stamp()}</span></div>
   <dl class="kv">${st.title?`<dt>작품</dt><dd>${esc(st.title)}</dd>`:''}${st.maker?`<dt>만든 사람</dt><dd>${esc(st.maker)}</dd>`:''}<dt>사용한 AI</dt><dd>${esc(j.used.length?(st.tools||'—'):'없음')}</dd><dt>종류</dt><dd>${KINDS[kind].label} · ${j.live.length}단계</dd></dl>
   <ul class="lines">${j.live.map(s=>{const v=st.pick[s.id];return `<li><span>${s.name}</span><i></i><b><i class="sw ${v}"></i>${lab[v]}</b></li>`}).join('')}</ul>
   <div class="bar" aria-hidden="true"><i class="me" style="width:${wid('me')}%"></i><i class="both" style="width:${wid('both')}%"></i><i class="ai" style="width:${wid('ai')}%"></i></div>
   <div class="tot"><div><span>A·B·C 단계</span><b>${j.abc}</b></div><div><span>출판 원칙 단계</span><b>${j.law}</b></div></div>
   <div class="mine"><span>내 몫</span><b>${j.score}%</b></div>
-  <div class="stamp-row">${SEAL(j.abc)}<div class="r"><p class="calc">AI 몫 <b>${100-j.score}%</b> · 단계 가중 평균</p><p class="foot">jisangj03-dev.github.io/mok<br>참고 계산, 공식 판정 아님</p></div></div>`;
+  <div class="stamp-row">${SEAL(j.abc)}<div class="r"><p class="calc">AI 몫 <b>${100-j.score}%</b> · 이 도구가 정한 가중치</p><p class="foot">jisangj03-dev.github.io/mok<br>참고 계산, 공식 판정 아님</p></div></div>`;
 }
-function toHash(st){const q=new URLSearchParams({k:st.kind,p:IDS.map(id=>CODE[st.pick[id]]).join('')});if(st.tools)q.set('ai',st.tools);if(preset)q.set('ex',preset);else{if(st.title)q.set('t',st.title);if(st.maker)q.set('m',st.maker)}return '#'+q}
+function toHash(st){const q=new URLSearchParams({k:st.kind,p:IDS.map(id=>CODE[st.pick[id]]).join('')});if(st.tools)q.set('ai',st.tools);if(preset)q.set('ex',preset);else{if(st.title)q.set('t',st.title);if(st.maker)q.set('m',st.maker)}q.set('d',stamp().replace(/\./g,''));return '#'+q}
 function render(){
   const st=state(),j=judge(st.pick);
   if(!j.live.length){
@@ -452,15 +458,16 @@ function load({k,p,title='',maker='',tools=''}){
   buildSteps(pick);$('#f-title').value=title;$('#f-maker').value=maker;$('#f-tools').value=tools;
 }
 let preset='';
+function leave(){made='';if(!preset)return;const x=PRESETS.find(p=>p.id===preset);if($('#f-title').value===x.title)$('#f-title').value='';if($('#f-maker').value===x.maker)$('#f-maker').value='';setPreset('')}
 function setPreset(id){preset=id;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)))}
 $('#presets').innerHTML=PRESETS.map(x=>`<button type="button" class="chip" data-id="${x.id}" aria-pressed="false">${x.label}</button>`).join('');
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const x=PRESETS.find(p=>p.id===b.dataset.id);load({k:x.kind,p:x.p,title:x.title,maker:x.maker,tools:x.tools});setPreset(x.id);render()});
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{made='';const x=PRESETS.find(p=>p.id===b.dataset.id);load({k:x.kind,p:x.p,title:x.title,maker:x.maker,tools:x.tools});setPreset(x.id);render()});
 document.addEventListener('change',e=>{
   if(e.target.name==='kind'){const p=readPick();kind=e.target.value;buildSteps(p)}
-  if(e.target.closest('.steps,.kind')){setPreset('');touched=true;dockSync()}
+  if(e.target.closest('.steps,.kind')){leave();touched=true;dockSync()}
   if(e.target.type==='radio')render();
 });
-document.addEventListener('input',e=>{if(e.target.matches('.field input')){if(preset){setPreset('')}render()}});
+document.addEventListener('input',e=>{if(e.target.matches('.field input')){leave();render()}});
 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
 async function copy(s,what=''){
@@ -485,7 +492,7 @@ async function drawPNG(){
   const hatch=(X,Y,w,h)=>{x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.strokeStyle=ink;x.lineWidth=1.4;for(let d=-h;d<w+h;d+=5){x.beginPath();x.moveTo(X+d,Y+h);x.lineTo(X+d+h,Y);x.stroke()}x.restore()};
   const sw=(k,X,Y)=>{if(k==='ai'){hatch(X,Y,12,12);x.strokeStyle=ink;x.lineWidth=1;x.strokeRect(X+.5,Y+.5,11,11)}else{x.fillStyle=k==='me'?ink:'#6f6f69';x.fillRect(X,Y,12,12)}};
   x.fillStyle=ink;x.font=`800 48px ${F}`;x.textAlign='left';x.fillText('몫',L+30,112);
-  x.font=`500 14px ${F}`;x.fillStyle=sub;x.textAlign='right';x.fillText(`AI 기여 영수증 No.${hashNo(st)}`,R-30,92);x.fillText(today(),R-30,112);
+  x.font=`500 14px ${F}`;x.fillStyle=sub;x.textAlign='right';x.fillText(`AI 기여 영수증 No.${hashNo(st)}`,R-30,92);x.fillText(stamp(),R-30,112);
   dash(132);let y=166;x.textAlign='left';
   rows.forEach(([k,v])=>{x.font=`500 16px ${F}`;x.fillStyle=sub;x.fillText(k,L+30,y);x.font=`600 16px ${F}`;x.fillStyle=ink;x.fillText(fit(v,R-L-170),L+140,y);y+=28});
   dash(y-6);y+=32;
@@ -496,7 +503,7 @@ async function drawPNG(){
   y+=50;[['A·B·C 단계',j.abc],['출판 원칙 단계',j.law]].forEach(([k,v])=>{x.textAlign='left';x.font=`500 17px ${F}`;x.fillStyle=sub;x.fillText(k,L+30,y);x.textAlign='right';x.font=`700 17px ${F}`;x.fillStyle=ink;x.fillText(v,R-30,y);y+=30});
   x.fillStyle=ink;x.fillRect(L+30,y-8,BW,1.5);y+=50;
   x.textAlign='left';x.font=`700 22px ${F}`;x.fillText('내 몫',L+30,y);x.textAlign='right';x.font=`700 64px ${F}`;x.fillText(j.score+'%',R-30,y+8);
-  const stampY=y+96;x.font=`500 14px ${F}`;x.fillStyle=sub;x.fillText(`AI 몫 ${100-j.score}% · 단계 가중 평균`,R-30,y+92);
+  const stampY=y+96;x.font=`500 14px ${F}`;x.fillStyle=sub;x.fillText(`AI 몫 ${100-j.score}% · 이 도구가 정한 가중치`,R-30,y+92);
   x.font=`500 13px ${F}`;x.fillText('jisangj03-dev.github.io/mok',R-30,y+124);x.fillText('참고 계산, 공식 판정 아님',R-30,y+144);
   const svg=SEAL(j.abc).replace('<svg class="seal"','<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="240"').replace(/currentColor/g,'#b32b16').replace('href="#ring"','href="#ring" xlink:href="#ring"');
   const img=new Image();await new Promise(r=>{img.onload=r;img.onerror=r;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
@@ -524,6 +531,7 @@ document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=rad
 document.addEventListener('focusout',()=>{typing=false;dockSync()});
 (function init(){
   const q=new URLSearchParams(location.hash.slice(1));
+  const d=(q.get('d')||'').match(/^(20\d\d)(\d\d)(\d\d)$/);if(d)made=`${d[1]}.${d[2]}.${d[3]}`;
   const hit=PRESETS.find(x=>x.id===q.get('ex')&&x.kind===q.get('k')&&x.p===q.get('p')&&x.tools===(q.get('ai')||''));
   if(hit){load({k:hit.kind,p:hit.p,title:hit.title,maker:hit.maker,tools:hit.tools});setPreset(hit.id)}
   else if(q.get('p')){load({k:q.get('k'),p:q.get('p'),title:(q.get('t')||'').slice(0,40),maker:(q.get('m')||'').slice(0,40),tools:(q.get('ai')||'').slice(0,60)});setPreset('')}
