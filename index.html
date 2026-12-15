@@ -366,6 +366,7 @@ function judge(p){
   else{
     const own=gen.some(s=>s.id!=='visual'),hum=S.filter(s=>(s.id==='verify'||(s.id==='revise'&&own))&&(p[s.id]==='me'||p[s.id]==='both'));
     if(hum.length){law='제2단계 AI 보조 저작물';lawWhy=`AI가 ${names(used)}에 참여했고, 사람이 ${names(hum)}에서 AI가 만든 부분을 고치거나 검증했습니다. AI 사용을 표시하기를 권장합니다.`}
+    else if(p.draft==='me'){law='제2단계 AI 보조 저작물';lawWhy=`본문 첫 판(${D})은 사람이 썼고, AI는 ${names(used)}에 참여해 이를 보완했습니다. AI 사용을 표시하기를 권장합니다.`}
     else{law='제3단계 AI 생성 출판물';lawWhy=`AI가 ${names(used)}에 참여했고, AI가 만든 부분(${names(gen)})을 사람이 고치거나 검증한 단계가 없습니다. AI 사용을 표시하기를 권장합니다.`}
   }
   const ia={'AI 안 씀':1,'A 교정·조사':1,'B 피드백·공동 구성':2,'C 주저자':3}[abc],il=+law[1];
